@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[SFDC] - Advanced Crop Diagnostics</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: sans-serif;
+      }
+      .hero-banner {
+        background-color: #2e2a72;
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .main-title {
+        font-weight: 900;
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+      }
+      .sub-title {
+        color: #4ade80;
+        font-weight: bold;
+        font-style: italic;
+      }
+      .metric-card {
+        background: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      }
+      .diag-badge {
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Banner matching the home styling layout -->
+    <header class="hero-banner text-center">
+      <h1 class="main-title">SMART FARMING DEVELOPMENT CENTRE</h1>
+      <h5 class="sub-title">
+        [SFDC]
+        <span class="text-white font-monospace fw-normal"
+          >TVETMARA LIVING LAB</span
+        >
+      </h5>
+
+      <div class="mt-4">
+        <a href="index.html" class="btn btn-outline-light px-4 py-2 fw-bold"
+          >Dashboard Home</a
+        >
+        <a
+          href="innovations.html"
+          class="btn btn-success px-4 py-2 fw-bold ms-2"
+          >🌱 Crop Diagnostics</a
+        >
+      </div>
+    </header>
+
+    <div class="container my-5">
+      <div class="mb-4">
+        <h2 class="fw-bold text-dark">
+          Crop Health Conditions & Diagnostics Matrix
+        </h2>
+        <p class="text-secondary">
+          Innovation Feature Additions: Automated Crop Classification, Revenue
+          Mapping & Carbon Analytics Engine
+        </p>
+      </div>
+
+      <!-- Innovation 1: Plant Quality Tracker Counter Rows -->
+      <div class="row g-4 mb-4 text-center">
+        <div class="col-md-4">
+          <div
+            class="card metric-card p-4 border-start border-success border-4"
+          >
+            <span class="text-uppercase fw-bold text-muted small"
+              >Successful / Mature</span
+            >
+            <h3 class="fw-bold text-success mt-2" id="count-mature">0 Units</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div
+            class="card metric-card p-4 border-start border-warning border-4"
+          >
+            <span class="text-uppercase fw-bold text-muted small"
+              >Immature Pipeline</span
+            >
+            <h3 class="fw-bold text-warning mt-2" id="count-immature">
+              0 Units
+            </h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card metric-card p-4 border-start border-danger border-4">
+            <span class="text-uppercase fw-bold text-muted small"
+              >Unviable / Stunted</span
+            >
+            <h3 class="fw-bold text-danger mt-2" id="count-failed">0 Units</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Interactive Quality Assessment Engine -->
+        <div class="col-lg-6">
+          <div class="card metric-card p-4 h-100">
+            <h5 class="fw-bold text-dark mb-3">
+              AI Quality Verification Assessment
+            </h5>
+            <label class="form-label small text-muted"
+              >Select Crop Batch Sequence to evaluate status metrics:</label
+            >
+            <select class="form-select mb-3" id="batch-select">
+              <option>Batch #401 - Red Chili Extract</option>
+              <option>Batch #402 - Mustard Leaf</option>
+              <option>Batch #403 - Hydroponic Lettuce</option>
+            </select>
+            <button class="btn btn-success w-100 fw-bold py-2" id="scan-btn">
+              Initiate Quality Health Evaluation
+            </button>
+
+            <div
+              class="mt-4 p-3 bg-light rounded border d-none"
+              id="scan-output"
+            >
+              <div class="d-flex justify-content-between align-items-center">
+                <strong id="scan-title">Analyzing...</strong>
+                <span class="diag-badge bg-success text-white" id="scan-badge"
+                  >Passed</span
+                >
+              </div>
+              <p class="small text-secondary mt-2 mb-0" id="scan-desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Stack: Innovation 2 & Innovation 3 combined -->
+        <div class="col-lg-6">
+          <!-- Innovation 2: Predictive Allocation Module -->
+          <div class="card metric-card p-4 mb-4">
+            <h5 class="fw-bold text-dark mb-3">
+              Predictive Revenue & Allocation Module
+            </h5>
+            <p class="small text-muted">
+              Calculates remaining harvest capacity requirements needed to
+              safely hit the baseline target roadmap parameter milestone.
+            </p>
+
+            <div class="p-3 bg-light rounded border">
+              <div
+                class="d-flex justify-content-between text-dark fw-semibold small mb-1"
+              >
+                <span>Projected Yield Sorter Rating:</span>
+                <span class="text-success">Grade A Production Dominant</span>
+              </div>
+              <div
+                class="d-flex justify-content-between text-dark fw-semibold small"
+              >
+                <span>Allocation Channel Efficiency:</span>
+                <span class="text-primary">94.2% Automated Sync Rate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Innovation 3: Carbon Mitigation Engine Component UI -->
+          <div class="card metric-card p-4">
+            <h5 class="fw-bold text-dark mb-2">
+              🍃 ESG Carbon Sequestration Ledger
+            </h5>
+            <p class="small text-muted">
+              Tracks real-time ambient carbon dioxide mitigation offsets
+              calculated automatically from aggregate crop yield biological
+              weight parameters.
+            </p>
+            <div
+              class="d-flex justify-content-between align-items-center bg-dark text-white p-3 rounded shadow-sm"
+            >
+              <span class="small fw-semibold text-success"
+                >Net Absorbed Atmospheric CO₂:</span
+              >
+              <h4 class="fw-bold text-success mb-0" id="carbon-absorbed-val">
+                0.0000 kg
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

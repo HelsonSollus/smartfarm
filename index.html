@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART FARMING DEVELOPMENT CENTRE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f3f4f6; font-family: system-ui, -apple-system, sans-serif; }
+        
+        /* Deep institutional purple header layout */
+        .hero-banner { 
+            background-color: #2e2a72; 
+            color: white; 
+            padding: 50px 20px; 
+            text-align: center;
+            position: relative;
+        }
+        
+        .top-auth-bar {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+        }
+        .top-auth-bar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .top-auth-bar a:hover { color: #4ade80; }
+        
+        .sfdc-logo {
+            width: 140px;
+            height: 140px;
+            background-color: #fff;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            padding: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .main-title { font-weight: 900; font-size: 2.3rem; letter-spacing: 0.5px; }
+        .sub-title { color: #4ade80; font-weight: bold; font-style: italic; }
+        
+        /* Metric Cards Positioning */
+        .metric-wrapper { margin-top: -30px; position: relative; z-index: 10; }
+        .card-prod { background-color: #3b82f6; color: white; border-radius: 16px; border: none; }
+        .card-rev { background-color: #10b981; color: white; border-radius: 16px; border: none; }
+        
+        /* Card Layout Panels matching screenshots */
+        .custom-card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            height: 100%;
+        }
+        
+        .card-title-custom {
+            color: #1e1b4b;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title-custom::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 24px;
+            background-color: #3b82f6;
+            border-radius: 4px;
+        }
+
+        /* Table Specific Styling matching Image_952e02 */
+        .table-custom-header {
+            background-color: #4f46e5 !important;
+            color: white !important;
+            font-weight: 700;
+            text-align: center;
+        }
+        .table th { padding: 14px; border: none; }
+        .table td { padding: 14px; text-align: center; vertical-align: middle; font-weight: 700; color: #1e293b; }
+        .text-weight { color: #1e1b4b; }
+        .text-amount { color: #10b981; }
+
+        /* Badges */
+        .status-paid { background-color: #fef3c7; color: #d97706; padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase; }
+        .status-booking { background-color: #ffe4e6; color: #e11d48; padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase; }
+
+        /* Booking Module Styling */
+        .booking-card {
+            border-top: 6px solid #10b981;
+        }
+        .custom-input {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+        }
+        .btn-booking {
+            background-color: #2e2a72;
+            color: white;
+            border-radius: 18px;
+            padding: 14px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(46, 42, 114, 0.2);
+        }
+        .btn-booking:hover { background-color: #1e1b4b; color: white; }
+
+        /* Feedback Console Styling */
+        .feedback-card {
+            background-color: #1e1b4b;
+            color: white;
+        }
+        .feedback-card .card-title-custom { color: white; }
+        .feedback-input {
+            background-color: #2e2a72;
+            border: none;
+            color: white;
+            border-radius: 12px;
+            padding: 12px 18px;
+        }
+        .feedback-input::placeholder { color: #94a3b8; }
+        .feedback-input:focus { background-color: #312e81; color: white; box-shadow: none; }
+        .btn-feedback {
+            background-color: #10b981;
+            color: white;
+            border-radius: 14px;
+            padding: 12px;
+            font-weight: 700;
+            border: none;
+        }
+        .btn-feedback:hover { background-color: #059669; }
+    </style>
+</head>
+<body>
+
+<header class="hero-banner">
+    <div class="top-auth-bar" id="auth-links-area">
+        <a href="login.html">LOG IN</a> &nbsp;&nbsp;|&nbsp;&nbsp; 
+        <a href="register.html">REGISTER</a>
+    </div>
+
+    <div class="sfdc-logo d-flex align-items-center justify-content-center">
+        <img src="https://tvetmara-smart.farm/images/sfdc-logo.png" alt="SFDC Logo" class="img-fluid">
+    </div>
+
+    <h1 class="main-title">SMART FARMING DEVELOPMENT CENTRE</h1>
+    <h5 class="sub-title">[SFDC] <span class="text-white font-monospace fw-normal">TVETMARA LIVING LAB</span></h5>
+    
+    <div class="mt-4">
+        <a href="index.html" class="btn btn-success px-4 py-2 fw-bold shadow-sm">Dashboard Home</a>
+        <button onclick="guardAdminRoute('innovations.html')" class="btn btn-outline-light px-4 py-2 fw-bold ms-2 shadow-sm">🌱 Crop Diagnostics</button>
+    </div>
+</header>
+
+<div class="container my-5">
+    
+    <div class="card bg-white p-4 border-0 shadow-sm mb-5 rounded-4">
+        <div class="d-flex justify-content-between text-secondary small fw-bold mb-2">
+            <span>TARGET ROADMAP STATUS</span>
+            <span class="text-success text-uppercase fw-bold">Road to Sale RM1,000</span>
+        </div>
+        <div class="progress" style="height: 28px; border-radius: 10px; background-color: #e2e8f0;">
+            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated text-center fw-bold" id="revenue-progress" role="progressbar" style="width: 0%;">
+                RM 0.00 / RM 1,000
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5 metric-wrapper">
+        <div class="col-md-6">
+            <div class="card card-prod p-4 text-center shadow">
+                <small class="text-uppercase fw-semibold text-white-50">Total Production</small>
+                <h1 class="display-4 fw-bold mt-2" id="total-production">0.00 kg</h1>
+                <small class="text-white-50">Aggregated weight logs</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-rev p-4 text-center shadow">
+                <small class="text-uppercase fw-semibold text-white-50">Total Revenue</small>
+                <h1 class="display-4 fw-bold mt-2" id="total-revenue">RM 0.00</h1>
+                <small class="text-white-50">Cleared payouts</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-5">
+            <div class="custom-card">
+                <div class="card-title-custom mb-4">HARVEST TRENDS</div>
+                <div style="position: relative; height: 320px; width: 100%;">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="custom-card">
+                <div class="card-title-custom mb-4">REAL-TIME HARVEST PRODUCTION LOGS</div>
+                
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                    <div class="d-flex align-items-center gap-1 small fw-bold text-secondary">
+                        Show 
+                        <select class="form-select form-select-sm d-inline-block mx-1" style="width: auto;">
+                            <option>10</option>
+                            <option>25</option>
+                        </select> 
+                        entries
+                    </div>
+                    <div class="d-flex align-items-center gap-2 small fw-bold text-secondary">
+                        Filter Data: 
+                        <input type="text" class="form-control form-control-sm" placeholder="Search logs...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover">
+                        <thead>
+                            <tr>
+                                <th class="table-custom-header" style="border-top-left-radius: 12px;">Date</th>
+                                <th class="table-custom-header">Weight</th>
+                                <th class="table-custom-header">Amount</th>
+                                <th class="table-custom-header" style="border-top-right-radius: 12px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-table-rows">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="custom-card booking-card text-center d-flex flex-column justify-content-center">
+                <h3 class="fw-black font-monospace text-uppercase mb-4" style="color: #2e2a72; font-weight: 900;">BOOK FRESH HARVEST</h3>
+                <form id="booking-form">
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <input type="text" class="form-control custom-input" placeholder="Full Name" required>
+                        </div>
+                        <div class="col-12">
+                            <input type="tel" class="form-control custom-input" placeholder="WhatsApp Number" required>
+                        </div>
+                        <div class="col-12">
+                            <input type="number" step="0.01" class="form-control custom-input" placeholder="Weight (kg)" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-booking w-100 text-uppercase">Submit Booking Order</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="custom-card feedback-card">
+                <h4 class="text-center text-uppercase font-monospace mb-4 fw-bold" style="letter-spacing: 1px;">CUSTOMER FEEDBACK</h4>
+                <form id="feedback-form">
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <input type="text" class="form-control feedback-input" placeholder="Name" required>
+                        </div>
+                        <div class="col-6">
+                            <input type="email" class="form-control feedback-input" placeholder="Email (Optional)">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <textarea class="form-control feedback-input" rows="4" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-feedback w-100 text-uppercase">Submit Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
+<script>
+    const ctx = document.getElementById('trendsChart').getContext('2d');
+    const trendsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['12/06', '16/06', '18/06', '22/06', '22/06', '22/06', '22/06', '25/06', '25/06', '01/07'],
+            datasets: [
+                {
+                    label: 'Weight (kg)',
+                    data: [1, 9, 6.5, 0.5, 0.5, 0.5, 1, 0.5, 2, 1.7],
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.08)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Amount (RM)',
+                    data: [10, 72, 0, 5, 5, 5, 0, 5, 20, 15],
+                    borderColor: '#10b981',
+                    borderDash: [5, 5],
+                    borderWidth: 3,
+                    fill: false,
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top' } },
+            scales: {
+                y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'kg' } },
+                y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: 'RM' }, grid: { drawOnChartArea: false } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
